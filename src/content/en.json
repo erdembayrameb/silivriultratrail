@@ -1255,6 +1255,12 @@
       "city": "City",
       "category": "Category"
     },
+    "pagination": {
+      "label": "list pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page"
+    },
     "footnote": "The list is updated automatically from the registration system every night at 03.00 (TRT); an entry made during the day appears the next morning. If you spot an error in your details, send us an email."
   }
 }

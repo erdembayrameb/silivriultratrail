@@ -1255,6 +1255,12 @@
       "city": "Şehir",
       "category": "Kategori"
     },
+    "pagination": {
+      "label": "liste sayfaları",
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "page": "Sayfa"
+    },
     "footnote": "Liste, kayıt sisteminden her gece saat 03.00'te otomatik olarak güncellenir; gün içinde yaptığın kayıt ertesi sabah görünür. Bilgilerinde hata görürsen bize e-posta gönder."
   }
 }

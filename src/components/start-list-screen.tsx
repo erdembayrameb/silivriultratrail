@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 import { PageShell } from "@/components/page-shell";
+import { StartListTable } from "@/components/start-list-table";
 import type { Locale } from "@/i18n/config";
 import type { Course, CourseAccent, Dictionary } from "@/i18n/dictionary";
 import { getDictionary } from "@/i18n/dictionary";
@@ -13,12 +14,6 @@ const accentText: Record<CourseAccent, string> = {
   orange: "text-sut-orange",
 };
 
-const accentFill: Record<CourseAccent, string> = {
-  cyan: "bg-sut-cyan",
-  green: "bg-sut-green",
-  orange: "bg-sut-orange",
-};
-
 function CourseGroup({
   course,
   participants,
@@ -28,8 +23,6 @@ function CourseGroup({
   participants: Participant[];
   startList: Dictionary["startList"];
 }) {
-  const { columns } = startList;
-
   return (
     <article>
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -55,57 +48,14 @@ function CourseGroup({
           {startList.emptyNote}
         </p>
       ) : (
-        // Dar ekranda tablo kendi içinde kaysın; sayfa yatayda kaymasın.
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-            <thead>
-              <tr className={`${accentFill[course.accent]} text-ink-950`}>
-                {[
-                  columns.no,
-                  columns.name,
-                  columns.team,
-                  columns.city,
-                  columns.category,
-                ].map((header) => (
-                  <th
-                    key={header}
-                    scope="col"
-                    className="px-3 py-3 text-[11px] leading-tight font-bold tracking-[0.1em] uppercase"
-                  >
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {participants.map((entry, index) => (
-                <tr
-                  key={`${entry.name}-${index}`}
-                  className="border-b border-white/10"
-                >
-                  <th
-                    scope="row"
-                    className="px-3 py-3 font-bold text-white/45 tabular-nums"
-                  >
-                    {index + 1}
-                  </th>
-                  <td className="px-3 py-3 font-semibold text-white/90">
-                    {entry.name}
-                  </td>
-                  <td className="px-3 py-3 text-white/70">
-                    {entry.team || "—"}
-                  </td>
-                  <td className="px-3 py-3 text-white/70">
-                    {entry.city || "—"}
-                  </td>
-                  <td className="px-3 py-3 text-white/70">
-                    {entry.category || "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        // İstemci bileşenine yalnızca tablonun ihtiyacı olan metinler gidiyor.
+        <StartListTable
+          participants={participants}
+          accent={course.accent}
+          columns={startList.columns}
+          pagination={startList.pagination}
+          navLabel={`${course.distance} ${course.name} — ${startList.pagination.label}`}
+        />
       )}
     </article>
   );

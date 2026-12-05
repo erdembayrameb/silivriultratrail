@@ -90,8 +90,17 @@ içinde; sayfa başlıkları ve canonical/hreflang adresleri de oradaki
 ## Yarışmacı listesi
 
 `/yarismaci-listesi` sayfasındaki liste elle girilmiyor; kayıt sisteminden
-(hermesentry) **derleme anında** çekilip HTML'e gömülüyor. Ziyaretçiye hiç
-istek attırmıyoruz: sayfa anında açılıyor ve arama motorları listeyi görüyor.
+(hermesentry) **derleme anında** çekilip sayfaya gömülüyor. Ziyaretçiye hiç
+istek attırmıyoruz: sayfa anında açılıyor.
+
+Her parkur 20'şer kişilik sayfalarla gösteriliyor
+(`src/components/start-list-table.tsx`). Sayfalama tamamen tarayıcıda:
+HTML'de her parkurun ilk sayfası basılı, listenin tamamı sayfa verisinde
+duruyor.
+
+Yerelde derlerken liste eski görünürse Next'in fetch önbelleği eski cevabı
+kullanıyordur: `.next/cache/fetch-cache` klasörünü silip yeniden derle.
+CI her seferinde sıfırdan derlediği için yayına etkisi yok.
 
 Karşılığında liste ancak yeniden derlendiğinde tazeleniyor. Bu yüzden deploy
 workflow'u **her gece 03.00'te (TSİ)** kendiliğinden çalışıyor —

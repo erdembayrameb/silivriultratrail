@@ -385,6 +385,14 @@ export interface Dictionary {
       city: string;
       category: string;
     };
+    /** Ekran okuyucu etiketleri; tablo 20'şer kişilik sayfalara bölünüyor. */
+    pagination: {
+      label: string;
+      previous: string;
+      next: string;
+      /** "Sayfa 3" gibi okunur. */
+      page: string;
+    };
     footnote: string;
   };
 }
